@@ -24,17 +24,15 @@
 <strong data-i="latest"></strong><h2 data-i="headline"></h2>
 <div class="feature" id="madar">
 
-<div class="lab" aria-hidden="true">
-<div class="poster"><span>ISAM × JA</span><span>35° N · KASSERINE</span></div>
-<svg viewBox="0 0 440 320"><g fill="none" stroke="#302019" stroke-width="4">
-<ellipse cx="220" cy="160" rx="182" ry="63" transform="rotate(-30 220 160)"/>
-<ellipse cx="220" cy="160" rx="182" ry="63" transform="rotate(30 220 160)"/>
-<ellipse cx="220" cy="160" rx="145" ry="59" transform="rotate(90 220 160)"/>
-<circle cx="220" cy="160" r="57" fill="#ff692d"/>
-<path stroke-linecap="round" stroke-width="9" d="M202 139v13m36-13v13M194 173q26 32 52 0"/>
-<circle cx="366" cy="65" r="17" fill="#fffaf0"/><circle cx="68" cy="224" r="17" fill="#ff928e"/><circle cx="236" cy="300" r="14" fill="#b3d9f7"/>
-</g></svg>
-<div class="wordmark" lang="ar" dir="rtl">المدار</div></div>
+<div class="opening-panel">
+<div class="poster"><span>ISAM × JA</span><span lang="ar" dir="rtl">فضاء المدار</span></div>
+<div class="opening" dir="ltr"><button><img loading="lazy" src="madar/outside.jpg" alt=""></button>
+<button><img loading="lazy" src="madar/stage.jpg" alt=""></button>
+<button><img loading="lazy" src="madar/audience.jpg" alt=""></button>
+<button><img loading="lazy" src="madar/speaker.jpg" alt=""></button>
+</div>
+<div class="credit"><span data-i="opening"></span> · <a href="https://hola.tn/%D8%AB%D9%82%D8%A7%D9%81%D8%A9/%D8%A7%D9%84%D9%82%D8%B5%D8%B1%D9%8A%D9%86-%D8%AA%D8%AA%D9%86%D9%81%D8%B3-%D8%A5%D8%A8%D8%AF%D8%A7%D8%B9%D8%A7%D9%8B-%D8%AA%D8%AF%D8%B4%D9%8A%D9%86-%D9%81%D8%B6%D8%A7%D8%A1-%D8%A7%D9%84%D9%85/">© Radio HOLA ↗</a></div>
+</div>
 <article><div class="switches">
 <button data-i="space"></button><button data-i="meet"></button><button data-i="youth"></button>
 </div>
@@ -45,6 +43,11 @@
 </section>
 <section id="about"><img src="groupe.jpg" loading="lazy" alt="Jeunes Actifs"><div><strong data-i="1"></strong><h2 data-i="11"></h2><p data-i="12"></p><p data-i="13"></p><a class="more" href="#contact"><span data-i="10"></span> ↗</a></div></section>
 <section id="actions"><strong data-i="2"></strong><h2 data-i="work"></h2><div class="topics"></div><div id="story" aria-live="polite"></div></section>
+<section id="involve">
+<div><h2 data-i="join"></h2><p data-i="question"></p>
+<div class="choices"><button data-i="workshop"></button><button data-i="volunteer"></button><button data-i="propose"></button></div>
+<p id="advice" aria-live="polite"></p><a id="write" class="btn dark" href="#contact"><span data-i="write"></span> ↗</a></div>
+<img alt="" loading="lazy"></section>
 <section id="partners"><h2 data-i="3"></h2><p data-i="partners"></p>
 <div class="marquee" dir="ltr">
 <div class="belt"><div class="logos">
@@ -61,8 +64,10 @@
 <figure><img src="partners/anct.png" alt=""><figcaption dir="auto">Agence nationale de la cohésion des territoires</figcaption></figure>
 <figure><img src="partners/droits.png" alt=""><figcaption dir="auto">المنظمة التونسية للدفاع عن حقوق الأشخاص ذوي الإعاقة</figcaption></figure>
 </div></div></div>
-<div class="partner-tools"><button id="motion"></button><button id="allLogos" aria-expanded="false"></button></div>
+<div class="partner-tools"><button id="allLogos" aria-expanded="false"></button></div>
 <p data-i="network"></p></section>
 <section id="contact"><div><h2 data-i="4"></h2><p data-i="14"></p><p><span data-i="address"></span><br><a dir="ltr" href="tel:+21622332859">+216 22 332 859</a></p><a dir="ltr" href="mailto:jeunes.actifs.kasserine@gmail.com">jeunes.actifs.kasserine@gmail.com</a><p><a href="https://www.facebook.com/jeunes.actifs.kasserine">Facebook ↗</a> · <a href="https://www.instagram.com/jeunes.actifs.kasserine/">Instagram ↗</a></p></div>
 <form><label><span data-i="15"></span><input name="person" autocomplete="name" required maxlength="80" pattern=".*\S.*"></label><label><span data-i="16"></span><input name="email" type="email" autocomplete="email" required maxlength="120"></label><label><span data-i="17"></span><textarea name="msg" required maxlength="900" rows="4"></textarea></label><button class="btn dark"><span data-i="18"></span> ↗</button><p data-i="19"></p></form></section>
-</main><script src="app.js"></script></html>
+</main><dialog id="viewer" aria-labelledby="caption">
+<div><button id="exitPhoto">×</button><img id="big" alt="">
+<div class="pager" dir="ltr"><button id="earlier">←</button><span id="caption" dir="auto" aria-live="polite"></span><button id="later">→</button></div></div></dialog><script src="app.js"></script></html>

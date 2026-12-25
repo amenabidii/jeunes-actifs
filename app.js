@@ -38,8 +38,6 @@ const labels={
  meet:['Les débats','Debates','الحوارات'],
  youth:['Parole aux jeunes','Youth voices','صوت الشباب'],
  follow:['Toutes les actualités sur Facebook','More updates on Facebook','كل المستجدات على فيسبوك'],
- pause:['Ⅱ  Pause','Ⅱ  Pause','Ⅱ  إيقاف مؤقت'],
- play:['▶  Reprendre','▶  Resume','▶  استئناف'],
  show:['Voir tous les logos','Show all logos','عرض كل الشعارات'],
  hide:['Retour au défilement','Back to scrolling','العودة إلى الشريط'],
  prev:['Précédent','Previous','السابق'],
@@ -117,26 +115,99 @@ function renderNews(lang,label){
 }
 
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-let paused=reduced.matches,expanded=reduced.matches
+let expanded=reduced.matches
 function partnerControls(label){
- const rail=$('.marquee'),motion=$('#motion'),toggle=$('#allLogos')
+ const rail=$('.marquee'),toggle=$('#allLogos')
  const original=$('.logos')
  const duplicate=original.cloneNode(true)
  duplicate.setAttribute('aria-hidden','true')
  $('.belt').replaceChildren(original,duplicate)
  function sync(){
-  rail.classList.toggle('paused',paused)
   rail.classList.toggle('expanded',expanded)
-  motion.hidden=expanded
-  motion.textContent=label(paused?'play':'pause')
   toggle.textContent=label(expanded?'hide':'show')
   toggle.setAttribute('aria-expanded',expanded)
  }
- motion.onclick=()=>{paused=!paused;sync()}
  toggle.onclick=()=>{expanded=!expanded;sync()}
- reduced.onchange=e=>{paused=expanded=e.matches;sync()}
+ reduced.onchange=e=>{expanded=e.matches;sync()}
  sync()
 }
+
+const extras={
+ opening:['Inauguration · 21 septembre 2026','Opening · 21 September 2026','الافتتاح · 21 سبتمبر 2026'],
+ enlarge:['Agrandir la photo','Enlarge photo','تكبير الصورة'],
+ dismiss:['Fermer','Close','إغلاق'],
+ outside:['Devant l’entrée de l’espace Al Madar','Outside the entrance to Al Madar','أمام مدخل فضاء المدار'],
+ stage:['Présentation du projet à l’ISAM','Project presentation at ISAM','تقديم المشروع في المعهد'],
+ audience:['Le public de la rencontre inaugurale','Guests at the opening event','الحاضرون في لقاء الافتتاح'],
+ speaker:['Intervention à la tribune','A speaker at the podium','مداخلة على المنصة'],
+ join:['À vous de jouer !','Get involved','دوركم الآن!'],
+ question:['Comment souhaitez-vous participer ?','How would you like to take part?','كيف تودّون المشاركة؟'],
+ workshop:['Participer à un atelier','Attend a workshop','أشارك في ورشة'],
+ volunteer:['Devenir bénévole','Volunteer','أتطوّع'],
+ propose:['Proposer une activité','Propose an activity','أقترح نشاطًا'],
+ workInfo:['Quel sujet vous intéresse ? Indiquez votre commune et vos disponibilités pour que l’équipe puisse vous orienter vers un prochain atelier.','Tell us which subject interests you, your town and when you are available so we can suggest a future workshop.','اذكروا الموضوع الذي يهمكم وبلديتكم وأوقات فراغكم حتى نتمكن من اقتراح ورشة مناسبة.'],
+ helpInfo:['Animation, photo, accueil ou informatique… Dites-nous ce que vous aimez faire et le temps que vous pouvez consacrer à une action.','From photography to coding or welcoming participants, tell us what you enjoy and how much time you can give.','من التصوير إلى البرمجة واستقبال المشاركين، أخبرونا بما تحبّون فعله والوقت الذي يمكنكم تخصيصه للتطوّع.'],
+ ideaInfo:['Vous imaginez une rencontre à Al Madar ? Décrivez le public, le format et le matériel nécessaire. L’équipe pourra étudier votre idée avec vous.','Thinking of a session at Al Madar? Describe the audience, format and equipment needed so the team can explore the idea with you.','تفكّرون في لقاء بفضاء المدار؟ صفوا الفئة المستهدفة وطريقة العمل والتجهيزات اللازمة حتى ندرس الفكرة معكم.'],
+ write:['Écrire à l’équipe','Write to the team','راسلوا الفريق'],
+ team:['Échange en petit groupe au sein de l’association','Small group discussion at the association','جلسة حوار ضمن مجموعة صغيرة بالجمعية'],
+ certificate:['Remise d’attestation avec Solidarité Laïque','Certificate presentation with Solidarité Laïque','تسليم شهادة مع التضامن العلماني'],
+ group:['Rencontre de jeunes avec Jeunes Actifs','Jeunes Actifs group meeting','لقاء شبابي مع جمعية شباب فاعل'],
+ closeUp:['En pratique','In practice','على الميدان'],
+ facts0:['Trois territoires réunis autour du numérique. Haïdra, Khamouda et Kasserine ville. Le projet a aussi permis de créer une académie pilote de robotique.','Three areas took part in the digital project. Haïdra, Khamouda and Kasserine city. The project also established a pilot robotics academy.','جمع المشروع حيدرة وخمودة ومدينة القصرين حول التكنولوجيا الرقمية وأثمر بعث أكاديمية نموذجية للروبوتات.'],
+ facts1:['Les kits restent dans les clubs des deux collèges. Les élèves peuvent ainsi poursuivre leurs essais en équipe, au-delà d’une seule séance de découverte.','The kits equip both school clubs so pupils can keep testing ideas in teams beyond a single introductory session.','تتيح التجهيزات المتوفرة في ناديي المدرستين للتلاميذ مواصلة التجربة والعمل الجماعي بعد الحصة التعريفية.'],
+ facts2:['La consigne de l’atelier tenait en deux dessins. Que voyez-vous autour de vous aujourd’hui ? Que deviendra ce même paysage si la pollution continue ?','The workshop invited two drawings. What do you see around you today? What might this same landscape look like if pollution continues?','طُلب من الأطفال إنجاز رسمين. ماذا ترون حولكم اليوم؟ وكيف سيبدو المشهد نفسه إذا استمرّ التلوّث؟'],
+ facts3:['Le programme 2026–2027 relie les associations du territoire autour de trois priorités. La participation citoyenne, l’innovation sociale et la coopération locale.','The 2026–2027 programme brings local organisations together around civic participation, social innovation and cooperation across the region.','يجمع برنامج 2026–2027 جمعيات الجهة حول المشاركة المواطنة والابتكار الاجتماعي والتعاون المحلي.']
+}
+Object.assign(labels,extras)
+let photoIndex=0,interest=0
+const captions=['outside','stage','audience','speaker']
+const interests=['workshop','volunteer','propose']
+function interactions(lang,label){
+ const viewer=$('#viewer')
+ const photo=i=>{
+  photoIndex=(i+captions.length)%captions.length
+  const caption=label(captions[photoIndex])
+  $('#big').src='madar/'+captions[photoIndex]+'.jpg'
+  $('#big').alt=caption
+  $('#caption').textContent=(photoIndex+1)+' / 4 · '+caption
+ }
+ all('.opening button').forEach((btn,i)=>{
+  btn.ariaLabel=label('enlarge')+' · '+label(captions[i])
+  btn.querySelector('img').alt=label(captions[i])
+  btn.onclick=()=>{photo(i);viewer.showModal()}
+ })
+ $('#exitPhoto').ariaLabel=label('dismiss')
+ $('#exitPhoto').onclick=()=>viewer.close()
+ $('#earlier').ariaLabel=label('prev')
+ $('#later').ariaLabel=label('next')
+ $('#earlier').onclick=()=>photo(photoIndex-1)
+ $('#later').onclick=()=>photo(photoIndex+1)
+ viewer.onkeydown=e=>{
+  if(e.key==='ArrowLeft')photo(photoIndex-1)
+  if(e.key==='ArrowRight')photo(photoIndex+1)
+ }
+ viewer.onclick=e=>{if(e.target===viewer)viewer.close()}
+ let start
+ $('#big').ontouchstart=e=>start=e.touches[0].clientX
+ $('#big').ontouchend=e=>{const d=start-e.changedTouches[0].clientX;if(Math.abs(d)>45)photo(photoIndex+Math.sign(d))}
+ function choose(i){
+  interest=i
+  all('.choices button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+  $('#advice').textContent=label(['workInfo','helpInfo','ideaInfo'][i])
+  $('#involve img').src=['meeting.png','certificate.jpg','group-day.jpg'][i]
+  $('#involve img').alt=label(['team','certificate','group'][i])
+ }
+ all('.choices button').forEach((b,i)=>b.onclick=()=>choose(i))
+ choose(interest)
+ $('#write').onclick=()=>{
+  const box=$('textarea')
+  if(!box.value.trim()||box.value===box.dataset.seed){
+   box.dataset.seed=label(interests[interest])+' — '
+   box.value=box.dataset.seed
+  }
+ }
+}
+
 
 let current=0
 function render(lang){
@@ -146,7 +217,9 @@ function render(lang){
  document.documentElement.dir=lang==='ar'?'rtl':'ltr'
  $('select').value=lang
  all('[data-i]').forEach(e=>{const key=e.dataset.i;e.textContent=t[key]??label(key)})
- $('.strip').innerHTML=[...t[20],...t[20]].map(s=>'<b>✳</b>'+s).join('')
+ const ribbon=t[20].map(word=>'<b>✳</b><span>'+word+'</span>').join('')
+ $('.strip').innerHTML='<div class="ticker" dir="ltr">'+('<div dir="'+document.documentElement.dir+'">'+ribbon.repeat(2)+'</div>').repeat(2)+'</div>'
+ interactions(lang,label)
  renderNews(lang,label)
  partnerControls(label)
  $('#cover').alt=label('cover')
@@ -157,7 +230,7 @@ function render(lang){
   const s=stories[i], [,title,first,last,alt]=s[lang]
   const art=s.photo?'<img src="'+s.photo+'.jpg" alt="'+alt+'">':'<div class="symbol" aria-hidden="true">'+s.icon+'</div>'
   const link=s.url?'<a class="more" href="'+s.url+'">'+label('more')+' ↗</a>':''
-  $('#story').innerHTML=art+'<article><small dir="ltr">'+s.code+'</small><h3>'+title+'</h3><p>'+first+'</p><p>'+last+'</p>'+link+'</article>'
+  $('#story').innerHTML=art+'<article><small dir="ltr">'+s.code+'</small><h3>'+title+'</h3><p>'+first+'</p><p>'+last+'</p><details><summary>'+label('closeUp')+'</summary><p>'+label('facts'+i)+'</p></details>'+link+'</article>'
  }
  all('.topics button').forEach((btn,i)=>btn.onclick=()=>show(i))
  show(current)
