@@ -32,13 +32,22 @@ const labels={
  news:['Actualités','Latest','المستجدات'],
  since:['Depuis 2013 ↗','Since 2013 ↗','منذ 2013 ↗'],
  latest:['À la une à Kasserine','Kasserine news','أخبار القصرين'],
- headline:['La science en débat','Science up for debate','العلوم موضوع نقاش'],
- debate:['Débats Jeunesse & Sciences','Youth & Science Debates','حوار الشباب والعلوم'],
- intro:['Comment les sciences peuvent-elles répondre aux besoins des jeunes en milieu rural ? À Kasserine, nous posons cette question aux acteurs de l’éducation, de la jeunesse et de la recherche.','How can science meet the needs of young people in rural communities? In Kasserine we brought this question to people working in education, youth services and research.','كيف يمكن للعلوم أن تستجيب لاحتياجات الشباب في المناطق الريفية؟ في القصرين طرحنا هذا السؤال على ممثلي قطاعات التربية والشباب والبحث العلمي.'],
- report:['À l’espace El Madar de l’Institut supérieur des arts et métiers de Kasserine, des représentants de trois ministères ont échangé sur les moyens de soutenir les initiatives des jeunes. Cette rencontre fait partie de notre projet sur les sciences, l’entrepreneuriat et le développement rural.','At El Madar, a meeting space at the Higher Institute of Arts and Crafts in Kasserine, representatives of three ministries discussed ways to support youth initiatives. The session was part of our project on science, entrepreneurship and rural development.','احتضن فضاء المدار بالمعهد العالي للفنون والحرف بالقصرين لقاءً جمع ممثلين عن ثلاث وزارات لمناقشة سبل دعم مبادرات الشباب. يندرج اللقاء ضمن مشروعنا لتوظيف العلوم والتكنولوجيا في خدمة ريادة الأعمال والتنمية بالمناطق الريفية.'],
+ headline:['Espace Al Madar','Al Madar Space','فضاء المدار'],
+ visit:['Explorer l’espace Al Madar','Explore Al Madar','اكتشف فضاء المدار'],
+ space:['Le lieu','The space','المكان'],
+ meet:['Les débats','Debates','الحوارات'],
+ youth:['Parole aux jeunes','Youth voices','صوت الشباب'],
+ follow:['Toutes les actualités sur Facebook','More updates on Facebook','كل المستجدات على فيسبوك'],
+ pause:['Ⅱ  Pause','Ⅱ  Pause','Ⅱ  إيقاف مؤقت'],
+ play:['▶  Reprendre','▶  Resume','▶  استئناف'],
+ show:['Voir tous les logos','Show all logos','عرض كل الشعارات'],
+ hide:['Retour au défilement','Back to scrolling','العودة إلى الشريط'],
+ prev:['Précédent','Previous','السابق'],
+ next:['Suivant','Next','التالي'],
+ invite:['Proposer une activité','Suggest an activity','اقترح نشاطًا'],
  post:['Lire la publication','Read the post','اقرأ المنشور'],
  work:['Sur le terrain','In the field','من الميدان'],
- partners:['Des organisations et des programmes qui ont accompagné nos activités, de la recherche participative aux échanges entre jeunes.','Organisations and programmes behind our participatory research and youth exchanges.','منظمات وبرامج رافقت أنشطتنا في مجالات البحث التشاركي والتبادل الشبابي.'],
+ partners:['Au fil de nos projets, nous avons travaillé avec des associations, des collectivités et des programmes des deux rives de la Méditerranée.','Our projects bring together associations, public institutions and programmes from both shores of the Mediterranean.','جمعت مشاريعنا جمعيات ومؤسسات عمومية وبرامج من ضفّتي البحر الأبيض المتوسط.'],
  unicef:['UNICEF Tunisie','UNICEF Tunisia','يونيسف تونس'],
  ypar:['Recherche participative des jeunes','Youth participatory action research','البحث التشاركي بقيادة الشباب'],
  network:['À Kasserine, nous travaillons aussi avec Green Kasserine et La Septième Dimension (7D) dans le cadre de Dynamique 3M.','We also work with Green Kasserine and La Septième Dimension (7D) through Dynamique 3M.','نتعاون أيضًا مع جمعية القصرين الخضراء وجمعية البعد السابع ضمن برنامج ديناميكية 3M بالقصرين.'],
@@ -64,6 +73,71 @@ fr:['Vie associative','Dynamique 3M','Avec Green Kasserine et La Septième Dimen
 en:['Civil society','Dynamique 3M','With Green Kasserine and La Septième Dimension, we support local associations in running their projects.','At the Kasserine youth complex, a training day brought associations together to compare administrative and financial practices and share what works for their teams.'],
 ar:['المجتمع المدني','ديناميكية 3M','نعمل مع جمعيتي القصرين الخضراء والبعد السابع على مرافقة الجمعيات المحلية في إدارة مشاريعها.','جمع يوم تكويني بالمركب الشبابي بالقصرين ممثلين عن جمعيات المنطقة لتبادل التجارب ومقارنة طرق التصرف الإداري والمالي.']}]
 
+const updates=[
+ {
+  date:'2026-09-21', source:'ISAM × Jeunes Actifs', link:'#contact',
+  fr:['Un lieu pour vos idées','À l’Institut supérieur des arts et métiers de Kasserine, les étudiants, les jeunes et les associations ont un lieu commun pour apprendre, créer et préparer leurs projets.','Nous avons ouvert Al Madar avec l’ISAM, grâce au soutien de l’Institut français de Tunisie. Vous avez une idée d’atelier ou de rencontre ? Parlez-nous de votre projet.'],
+  en:['A space for your ideas','At the Higher Institute of Arts and Crafts in Kasserine, students, young people and local associations share a space to learn, create and plan projects.','We opened Al Madar with ISAM, with support from the French Institute of Tunisia. Have an idea for a workshop or a meeting? Tell us about it.'],
+  ar:['مساحة لأفكاركم','في المعهد العالي للفنون والحرف بالقصرين، يلتقي الطلبة والشباب والجمعيات المحلية في فضاء مشترك للتعلّم والإبداع وإعداد المشاريع.','افتتحنا فضاء المدار بالشراكة مع المعهد وبدعم من المعهد الفرنسي بتونس. هل لديكم فكرة ورشة أو لقاء؟ شاركونا مقترحاتكم.']
+ },
+ {
+  date:'2026-11-28',source:'SWAFY',link:'https://www.facebook.com/jeunes.actifs.kasserine/posts/pfbid02NWJoipbDtGgv4FMRwcNooSfUrdnkRbTnCDbogVyswkwyosmuigAyuUocY9smFwv4l',
+  fr:['Débats Jeunesse & Sciences','Comment les sciences peuvent-elles répondre aux besoins des jeunes en milieu rural ? À Al Madar, nous avons réuni des représentants de trois ministères pour en discuter.','Enseignement supérieur et recherche scientifique, jeunesse et sports, éducation… Les participants ont exploré des pistes de coopération pour soutenir les initiatives des jeunes de Kasserine.'],
+  en:['Youth & Science Debates','How can science meet the needs of young people in rural communities? At Al Madar we brought together representatives from three ministries to discuss this question.','People working in higher education and research, youth and sports, and education explored ways to support youth initiatives together in Kasserine.'],
+  ar:['حوار الشباب والعلوم','كيف يمكن للعلوم أن تستجيب لاحتياجات الشباب في المناطق الريفية؟ جمعنا في فضاء المدار ممثلين عن ثلاث وزارات لبحث هذا السؤال.','ناقش ممثلو التعليم العالي والبحث العلمي والشباب والرياضة والتربية سبل التعاون لدعم مبادرات شباب القصرين وربط البحث العلمي بحاجيات الجهة.']
+ },
+ {
+  date:'2026-11-26',source:'SWAFY',link:'https://www.facebook.com/jeunes.actifs.kasserine/posts/pfbid0263NgUhBtDvLAHPVJ9vPJSn55EVbTJLvyTn8jjTNuTSigNpWHevzqaPKJykc3HrGcl',
+  fr:['De Kasserine au débat national','Nous avons invité les jeunes de la région à deux discussions en ligne les 28 et 29 novembre 2026 pour partager leurs idées sur l’avenir des sciences.','Leurs propositions avaient vocation à nourrir les recommandations de Kasserine pour le dialogue national sur la jeunesse et les sciences.'],
+  en:['From Kasserine to the national debate','We invited young people across the region to two online discussions on 28 and 29 November 2026 to share their ideas for the future of science.','Their proposals were intended to inform Kasserine’s recommendations for the national dialogue on youth and science.'],
+  ar:['من القصرين إلى الحوار الوطني','دعونا شباب الجهة إلى جلستين عن بعد يومي 28 و29 نوفمبر 2026 للتعبير عن آرائهم وتصوراتهم لمستقبل العلوم.','كان الهدف من جمع مقترحاتهم صياغة توصيات جهوية من القصرين تساهم في الحوار الوطني حول الشباب والعلوم.']
+ }
+]
+let selectedNews=0
+function renderNews(lang,label){
+ const tabs=all('.switches button')
+ const change=n=>{
+  selectedNews=(n+updates.length)%updates.length
+  const item=updates[selectedNews]
+  const [heading,lead,body]=item[lang]
+  const date=new Intl.DateTimeFormat(lang==='ar'?'ar-TN':lang,{dateStyle:'long',timeZone:'UTC'}).format(new Date(item.date))
+  tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i===selectedNews))
+  $('#madar').dataset.page=selectedNews
+  $('.bulletin').innerHTML=`<small><bdi>${item.source}</bdi> · <time datetime="${item.date}">${date}</time></small>
+   <h3>${heading}</h3><p>${lead}</p><p>${body}</p>
+   <a class="more" href="${item.link}">${label(selectedNews?'post':'invite')} ↗</a>`
+  $('#count').textContent='0'+(selectedNews+1)+' / 03'
+ }
+ tabs.forEach((b,i)=>b.onclick=()=>change(i))
+ $('#backNews').ariaLabel=label('prev')
+ $('#nextNews').ariaLabel=label('next')
+ $('#backNews').onclick=()=>change(selectedNews-1)
+ $('#nextNews').onclick=()=>change(selectedNews+1)
+ change(selectedNews)
+}
+
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+let paused=reduced.matches,expanded=reduced.matches
+function partnerControls(label){
+ const rail=$('.marquee'),motion=$('#motion'),toggle=$('#allLogos')
+ const original=$('.logos')
+ const duplicate=original.cloneNode(true)
+ duplicate.setAttribute('aria-hidden','true')
+ $('.belt').replaceChildren(original,duplicate)
+ function sync(){
+  rail.classList.toggle('paused',paused)
+  rail.classList.toggle('expanded',expanded)
+  motion.hidden=expanded
+  motion.textContent=label(paused?'play':'pause')
+  toggle.textContent=label(expanded?'hide':'show')
+  toggle.setAttribute('aria-expanded',expanded)
+ }
+ motion.onclick=()=>{paused=!paused;sync()}
+ toggle.onclick=()=>{expanded=!expanded;sync()}
+ reduced.onchange=e=>{paused=expanded=e.matches;sync()}
+ sync()
+}
+
 let current=0
 function render(lang){
  const t=copy[lang]
@@ -73,7 +147,8 @@ function render(lang){
  $('select').value=lang
  all('[data-i]').forEach(e=>{const key=e.dataset.i;e.textContent=t[key]??label(key)})
  $('.strip').innerHTML=[...t[20],...t[20]].map(s=>'<b>✳</b>'+s).join('')
- $('time').textContent=new Intl.DateTimeFormat(lang==='ar'?'ar-TN':lang,{dateStyle:'long'}).format(new Date(2026,10,28))
+ renderNews(lang,label)
+ partnerControls(label)
  $('#cover').alt=label('cover')
  $('.topics').innerHTML=stories.map(s=>'<button aria-controls="story">'+s[lang][0]+'</button>').join('')
  function show(i){
