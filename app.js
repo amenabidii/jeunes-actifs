@@ -133,6 +133,14 @@ function partnerControls(label){
 }
 
 const extras={
+ startYear:['Bilel Mansouri fonde Jeunes Actifs à Kasserine.','Bilel Mansouri founds Jeunes Actifs in Kasserine.','بلال المنصوري يؤسس جمعية شباب فاعل بالقصرين.'],
+ registered:['L’association est officiellement enregistrée.','The association is officially registered.','التسجيل الرسمي للجمعية.'],
+ climate:['Les enfants dessinent le futur de leur environnement.','Children draw the future of their environment.','أطفال يرسمون مستقبل بيئتهم.'],
+ madarYear:['Al Madar ouvre ses portes à l’ISAM de Kasserine.','Al Madar opens at ISAM Kasserine.','افتتاح فضاء المدار بالمعهد العالي للفنون والحرف.'],
+ top:['Retour en haut','Back to top','أعلى الصفحة'],
+ training:['Formation des associations au complexe de jeunesse de Kasserine','Training at the Kasserine youth complex','تكوين الجمعيات بالمركب الشبابي بالقصرين'],
+ history:['Notre histoire commence à Kasserine, où les jeunes ont besoin d’un endroit pour se retrouver et concrétiser leurs idées. Aujourd’hui, nous les accompagnons à l’école, à l’université et dans la vie associative.','Our story starts in Kasserine, where young people need a place to meet and put their ideas into practice. Today we work alongside them in schools, at university and in community organisations.','بدأت قصتنا في القصرين من حاجة الشباب إلى مكان يجمعهم ويساعدهم على تحقيق أفكارهم. نرافقهم اليوم في المدارس والجامعة والعمل الجمعياتي.'],
+
  opening:['Inauguration · 21 septembre 2026','Opening · 21 September 2026','الافتتاح · 21 سبتمبر 2026'],
  enlarge:['Agrandir la photo','Enlarge photo','تكبير الصورة'],
  dismiss:['Fermer','Close','إغلاق'],
@@ -199,6 +207,11 @@ function interactions(lang,label){
  }
  all('.choices button').forEach((b,i)=>b.onclick=()=>choose(i))
  choose(interest)
+ const draft=$('textarea')
+ if(draft.dataset.seed && draft.value===draft.dataset.seed){
+  draft.dataset.seed=label(interests[interest])+' — '
+  draft.value=draft.dataset.seed
+ }
  $('#write').onclick=()=>{
   const box=$('textarea')
   if(!box.value.trim()||box.value===box.dataset.seed){
@@ -209,31 +222,37 @@ function interactions(lang,label){
 }
 
 
-let current=0
+
 function render(lang){
  const t=copy[lang]
- const label=key=>labels[key][['fr','en','ar'].indexOf(lang)]
+ const label=key=>Object.hasOwn(labels,key)?labels[key][['fr','en','ar'].indexOf(lang)]:undefined
  document.documentElement.lang=lang
  document.documentElement.dir=lang==='ar'?'rtl':'ltr'
  $('select').value=lang
- all('[data-i]').forEach(e=>{const key=e.dataset.i;e.textContent=t[key]??label(key)})
+ all('[data-i]').forEach(e=>{
+  const key=e.dataset.i
+  const value=/^[0-9]+$/.test(key) ? t[Number(key)] : label(key)
+  if(typeof value!=='string'||!value.trim())throw new Error('Missing translation '+lang+'/'+key)
+  e.textContent=value
+ })
  const ribbon=t[20].map(word=>'<b>✳</b><span>'+word+'</span>').join('')
  $('.strip').innerHTML='<div class="ticker" dir="ltr">'+('<div dir="'+document.documentElement.dir+'">'+ribbon.repeat(2)+'</div>').repeat(2)+'</div>'
  interactions(lang,label)
  renderNews(lang,label)
  partnerControls(label)
  $('#cover').alt=label('cover')
- $('.topics').innerHTML=stories.map(s=>'<button aria-controls="story">'+s[lang][0]+'</button>').join('')
- function show(i){
-  current=i
-  all('.topics button').forEach((btn,j)=>btn.setAttribute('aria-pressed',i===j))
-  const s=stories[i], [,title,first,last,alt]=s[lang]
-  const art=s.photo?'<img src="'+s.photo+'.jpg" alt="'+alt+'">':'<div class="symbol" aria-hidden="true">'+s.icon+'</div>'
-  const link=s.url?'<a class="more" href="'+s.url+'">'+label('more')+' ↗</a>':''
-  $('#story').innerHTML=art+'<article><small dir="ltr">'+s.code+'</small><h3>'+title+'</h3><p>'+first+'</p><p>'+last+'</p><details><summary>'+label('closeUp')+'</summary><p>'+label('facts'+i)+'</p></details>'+link+'</article>'
- }
- all('.topics button').forEach((btn,i)=>btn.onclick=()=>show(i))
- show(current)
+ const expandedProjects=all('.projects details').map(d=>d.open)
+ $('.projects').innerHTML=stories.map((story,i)=>{
+  const [topic,title,lead,body,alt]=story[lang]
+  const photo=story.photo||['','robot','','training'][i]
+  const credit=i===3?' · JSF Kasserine':''
+  const source=story.url?`<a class="more" href="${story.url}">${label('more')} ↗</a>`:''
+  return `<article class="project">
+   <div class="visual"><img loading="lazy" src="${photo}.${i===1?'svg':'jpg'}" alt="${alt||(i===3?label('training'):'')}"><span>${topic}</span></div>
+   <div class="body"><small dir="ltr">${story.code}${credit}</small><h3>${title}</h3><p>${lead}</p>
+   <details ${expandedProjects[i]?'open':''}><summary>${label('closeUp')}</summary><p>${body}</p><p>${label('facts'+i)}</p>${source}</details></div></article>`
+ }).join('')
+
 }
 $('select').onchange=e=>{render(e.target.value);try {localStorage.setItem('ja-lang',e.target.value)} catch {}}
 let preferred='fr'
